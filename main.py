@@ -21,11 +21,11 @@ import makefun_bars  # noqa: E402
 MIN_NOTIONAL = 1_000_000          # quote units, per protocol
 MAX_WEIGHT = 0.25                 # protocol cap per symbol
 TARGET_WEIGHT = 0.20              # stay comfortably under the cap
-REBALANCE_EVERY = 12              # bars between portfolio reviews
-MOMENTUM_LOOKBACK = 48            # bars
-MOMENTUM_MIN = 0.06               # need +6% over the lookback to enter
-SHORT_TREND = 12
-LONG_TREND = 48
+REBALANCE_EVERY = 6              # bars between portfolio reviews
+MOMENTUM_LOOKBACK = 24            # bars
+MOMENTUM_MIN = 0.01               # need +6% over the lookback to enter
+SHORT_TREND = 6
+LONG_TREND = 24
 TOP_N = 3
 STOP_LOSS = -0.08                 # exit a holding down 8% from cost
 EXIT_MOMENTUM = -0.02             # exit if momentum rolls under -2%
@@ -179,4 +179,4 @@ def validate_orders(orders):
 
 
 if __name__ == "__main__":
-    makefun_bars.run(lambda state: validate_orders(on_batch(state)))
+    makefun_bars.run(lambda state, batch: validate_orders(on_batch(state)))
